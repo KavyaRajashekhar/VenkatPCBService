@@ -1,6 +1,6 @@
-import { Plus } from 'lucide-react'
+import { ServiceCardToggle } from './service-card-toggle'
 
-type Service = {
+export type Service = {
   title: string
   description: string
   variant: 'outline' | 'solid'
@@ -57,7 +57,7 @@ export function Services() {
             Tap any service to learn what we repair.
           </p>
         </div>
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:auto-rows-fr">
           {services.map((service) => (
             <li key={service.title} className={service.tall ? 'lg:row-span-2' : undefined}>
               <ServiceCard service={service} />
@@ -75,19 +75,5 @@ function ServiceCard({ service }: { service: Service }) {
       ? 'bg-card text-card-foreground'
       : 'border-2 border-primary bg-background/40 text-foreground'
 
-  return (
-    <details className={`group flex h-full min-h-56 flex-col ${styles}`}>
-      <summary className="flex h-full min-h-56 cursor-pointer list-none flex-col gap-4 p-6 outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-        <span className="flex justify-end">
-          <span className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
-            <Plus className="size-4 transition-transform group-open:rotate-45" aria-hidden="true" />
-          </span>
-        </span>
-        <span className="flex flex-1 items-center justify-center text-center font-display text-base uppercase leading-snug tracking-wide text-balance">
-          {service.title}
-        </span>
-      </summary>
-      <p className="px-6 pb-6 text-center text-sm leading-relaxed opacity-80">{service.description}</p>
-    </details>
-  )
+  return <ServiceCardToggle service={service} className={styles} />
 }
