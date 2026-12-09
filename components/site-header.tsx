@@ -1,5 +1,5 @@
 import { Phone } from 'lucide-react'
-import { contact } from '@/lib/contact'
+import { CallLink } from './call-link'
 import { Logo } from './logo'
 
 const links = [
@@ -25,14 +25,11 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <a
-          href={contact.phoneHref}
-          className="flex items-center gap-2 bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-        >
+        <CallLink className="relative flex items-center gap-2 bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
           <Phone className="size-4" aria-hidden="true" />
           <span className="hidden sm:inline">Call now</span>
           <span className="sm:hidden">Call</span>
-        </a>
+        </CallLink>
       </div>
     </header>
   )

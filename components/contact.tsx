@@ -1,5 +1,9 @@
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { contact } from '@/lib/contact'
+import { CallLink } from './call-link'
+
+const cardClass =
+  'flex items-center gap-5 border border-border p-6 transition-colors hover:border-primary hover:bg-primary/10'
 
 const items = [
   { label: 'Phone', value: contact.phoneDisplay, href: contact.phoneHref, icon: Phone },
@@ -34,13 +38,9 @@ export function Contact() {
           </address>
         </div>
         <ul className="flex flex-1 flex-col gap-4">
-          {items.map(({ label, value, href, icon: Icon, external }) => (
-            <li key={label}>
-              <a
-                href={href}
-                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="flex items-center gap-5 border border-border p-6 transition-colors hover:border-primary hover:bg-primary/10"
-              >
+          {items.map(({ label, value, href, icon: Icon, external }) => {
+            const body = (
+              <>
                 <span className="flex size-12 shrink-0 items-center justify-center bg-secondary text-secondary-foreground">
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
@@ -48,9 +48,24 @@ export function Contact() {
                   <span className="font-display text-xs uppercase tracking-widest text-muted-foreground">{label}</span>
                   <span className="break-all text-lg font-semibold">{value}</span>
                 </span>
-              </a>
-            </li>
-          ))}
+              </>
+            )
+            return (
+              <li key={label}>
+                {label === 'Phone' ? (
+                  <CallLink className={`relative ${cardClass}`}>{body}</CallLink>
+                ) : (
+                  <a
+                    href={href}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className={cardClass}
+                  >
+                    {body}
+                  </a>
+                )}
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
